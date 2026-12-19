@@ -38,8 +38,9 @@ def run_experiment(args, cfg, augment=None):
     subjects = sorted(files) if args.subjects == 'all' else [int(s) for s in args.subjects.split(',')]
     if not subjects or any(s not in files for s in subjects): raise ValueError('Soggetti richiesti assenti')
     if cfg.augmentation_copies and augment is None:
-        raise ValueError("Integrare prima la cella augmentation e impostare AUGMENTATION_IMPLEMENTATA=True")
-    captured = {p.stem: p.read_text(encoding='utf-8') for p in sorted(Path(__file__).parent.glob('*.py'))}
+        raise ValueError("Pass an augmentation function or set augmentation_copies=0")
+    captured = {p.stem: p.read_text(encoding='utf-8') for p in sorted(Path(__file__).parent.glob('*.py'))
+                if p.name != 'verify_results.py'}
     implementation = "\n\n".join(captured[k] for k in sorted(captured))
     implementation_hash = hashlib.sha256(implementation.encode("utf-8")).hexdigest() if captured else None
     augmentation_hash = hashlib.sha256(captured.get("augmentation", "").encode("utf-8")).hexdigest() if augment else None
