@@ -1,0 +1,13 @@
+data/
+results*/
+*.mat
+*.gdf
+*.zip
+*.keras
+*.mp4
+*.pdf
+*.asv
+.env
+.venv/
+__pycache__/
+.DS_Store

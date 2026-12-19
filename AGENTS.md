@@ -1,0 +1,2 @@
+Use Graphify when available to locate entry points and callers for cross-file changes. Start with a targeted query and inspect relevant source before editing. For single-file questions go directly to the code. Fall back to local search when indexed coverage is incomplete or stale.
+Keep recordings, trained weights, proprietary assets and generated output out of commits. Preserve experimental parameters unless explicitly changing the protocol. Document changes in README.md and distinguish synthetic checks from measured results.
